@@ -1,0 +1,5 @@
+npx skills add sanity-io/agent-toolkit
+npx skills add sanity-io/context --all
+npx skills add clerk/skills
+
+- Read the installed Sanity Context skills in this project. Summarize what each skill is responsible for. Do not change any files.
