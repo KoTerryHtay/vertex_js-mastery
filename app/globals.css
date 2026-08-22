@@ -1,26 +1,141 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Vertex Design System — tokens (design/vertex-designsystem.png)
+ * Light-only theme. Derived hover/disabled shades are documented inline.
+ */
+@theme {
+  /* 01 — Primary ramp */
+  --color-primary-100: #ffeee5;
+  --color-primary-200: #fed7aa;
+  --color-primary-300: #fdba74;
+  --color-primary-400: #fb923c;
+  --color-primary-500: #f97316;
+  --color-primary-600: #ea5a0b;
+
+  /* 01 — Neutral ramp */
+  --color-neutral-50: #fafafc;
+  --color-neutral-100: #f1f5f9;
+  --color-neutral-200: #e2e8f0;
+  --color-neutral-300: #cbd5e1;
+  --color-neutral-500: #64748b;
+  --color-neutral-700: #334155;
+  --color-neutral-900: #0f172a;
+
+  /* Showcase canvas backdrop sampled from the sheet */
+  --color-canvas: #fbf8f5;
+  --color-canvas-line: #f0e7e0;
+
+  /* 09 — Badge accents (lesson badge tint from the sheet) */
+  --color-lesson-100: #eceafd;
+  --color-lesson-700: #6c63d9;
+
+  /* 10 — Status green for Completed */
+  --color-success-500: #22c55e;
+  --color-success-600: #16a34a;
+
+  /* 02/03 — Typography */
+  --font-display:
+    var(--font-playfair-display), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-inter), Inter, system-ui, sans-serif;
+
+  --text-display-1: 3rem;
+  --text-display-1--line-height: 3.5rem;
+  --text-display-1--letter-spacing: -0.02em;
+  --text-display-2: 2.25rem;
+  --text-display-2--line-height: 2.75rem;
+  --text-display-2--letter-spacing: -0.01em;
+  --text-heading-1: 1.75rem;
+  --text-heading-1--line-height: 2.25rem;
+  --text-heading-2: 1.375rem;
+  --text-heading-2--line-height: 1.875rem;
+  --text-heading-3: 1.125rem;
+  --text-heading-3--line-height: 1.625rem;
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.5rem;
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.25rem;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+
+  /* 05 — Radius scale (xs 4, sm 8, md 12, lg 16, xl 24) */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+
+  /* 05 — Elevation */
+  --shadow-xs: 0 1px 2px 0 rgb(15 23 42 / 0.05);
+  --shadow-sm: 0 4px 12px -2px rgb(15 23 42 / 0.08);
+  --shadow-md: 0 12px 24px -6px rgb(15 23 42 / 0.1);
+  --shadow-lg: 0 20px 48px -8px rgb(15 23 42 / 0.12);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Type scale — section 03 of the design system */
+@utility text-display-1 {
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 56px;
+  font-weight: 700;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@utility text-display-2 {
+  font-family: var(--font-display);
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 700;
+}
+
+@utility text-heading-1 {
+  font-family: var(--font-sans);
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+}
+
+@utility text-heading-2 {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 600;
+}
+
+@utility text-heading-3 {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 500;
+}
+
+@utility text-body-lg {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+
+@utility text-body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+@utility text-small {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #ffffff;
+  color: var(--color-neutral-900);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary-400);
+  outline-offset: 2px;
 }
