@@ -1,6 +1,7 @@
 import { BarChart3, BookOpen, Clock } from "lucide-react";
 import type { ReactNode } from "react";
 import { Card } from "@/components/ui/card";
+import { cn } from "@/lib/cn";
 
 interface MetaItem {
   icon: ReactNode;
@@ -14,6 +15,9 @@ export function CourseCard({
   level,
   duration,
   modules,
+  stacked = false,
+  tileClassName,
+  titleClassName,
 }: {
   icon: ReactNode;
   title: string;
@@ -21,6 +25,12 @@ export function CourseCard({
   level: string;
   duration: string;
   modules: number;
+  /** Stacks the tile above the title (home page) instead of the side-by-side row. */
+  stacked?: boolean;
+  /** Replaces the default neutral-900 tile treatment (colors/text only). */
+  tileClassName?: string;
+  /** Added to the title, e.g. the serif display style used on home. */
+  titleClassName?: string;
 }) {
   const meta: MetaItem[] = [
     { icon: <BarChart3 strokeWidth={2} />, label: level },
@@ -29,11 +39,16 @@ export function CourseCard({
   ];
   return (
     <Card className="flex flex-col gap-3 p-6">
-      <div className="flex items-center gap-4">
-        <div className="flex size-12 shrink-0 items-center justify-center rounded-sm bg-neutral-900 text-white [&>svg]:size-6">
+      <div className={cn("flex gap-4", stacked ? "flex-col items-start" : "items-center")}>
+        <div
+          className={cn(
+            "flex size-12 shrink-0 items-center justify-center rounded-sm bg-neutral-900 text-white [&>svg]:size-6",
+            tileClassName,
+          )}
+        >
           {icon}
         </div>
-        <h3 className="text-heading-3 font-semibold text-neutral-900">{title}</h3>
+        <h3 className={cn("text-heading-3 font-semibold text-neutral-900", titleClassName)}>{title}</h3>
       </div>
       <p className="text-body-sm leading-relaxed text-neutral-500">{description}</p>
       <ul className="mt-auto flex items-center gap-5 pt-2">

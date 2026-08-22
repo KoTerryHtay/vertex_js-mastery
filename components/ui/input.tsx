@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes, ReactNode } from "react";
+import type { InputHTMLAttributes, ReactNode, Ref } from "react";
 import { Search } from "lucide-react";
 import { cn } from "@/lib/cn";
 
@@ -8,6 +8,8 @@ export const fieldClasses =
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   leadingIcon?: ReactNode;
   trailingSlot?: ReactNode;
+  /** React 19: reaches the native input via prop spread. */
+  ref?: Ref<HTMLInputElement>;
 }
 
 export function Input({ className, leadingIcon, trailingSlot, ...props }: InputProps) {
