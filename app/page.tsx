@@ -1,5 +1,6 @@
-import { ArrowRight, Bell, Star, User } from "lucide-react";
+import { ArrowRight, Bell, Star } from "lucide-react";
 import type { ReactNode } from "react";
+import { AuthControls } from "@/components/auth-controls";
 import { HeroSearch } from "@/components/home/hero-search";
 import { SiteHeader } from "@/components/site-header";
 import { Badge } from "@/components/ui/badge";
@@ -63,13 +64,7 @@ export default function Home() {
             >
               <Bell strokeWidth={2} className="size-5" />
             </button>
-            {/* Placeholder until Clerk supplies the signed-in user's avatar */}
-            <span
-              aria-hidden
-              className="grid size-9 place-items-center rounded-full bg-primary-100 text-primary-500 [&>svg]:size-4.5"
-            >
-              <User strokeWidth={2} />
-            </span>
+            <AuthControls />
           </>
         }
       />
