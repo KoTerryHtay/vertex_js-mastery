@@ -102,7 +102,8 @@ export function lessonLabel(
 
 export type CourseCard = ALL_COURSES_QUERY_RESULT[number];
 export type CourseDetail = NonNullable<COURSE_BY_SLUG_QUERY_RESULT>;
-export type CourseSkeleton = NonNullable<COURSE_SKELETON_FOR_LESSON_QUERY_RESULT>;
+export type CourseSkeleton =
+  NonNullable<COURSE_SKELETON_FOR_LESSON_QUERY_RESULT>;
 export type Category = ALL_CATEGORIES_QUERY_RESULT[number];
 export type InstructorDetail = NonNullable<INSTRUCTOR_BY_SLUG_QUERY_RESULT>;
 export type LessonDetail = NonNullable<LESSON_BY_SLUG_QUERY_RESULT>;
@@ -173,17 +174,16 @@ export async function getLessonBySlug(
 
   // Flatten course order once; everything below derives from this list.
   const modules = courseSkeleton.modules ?? [];
-  const orderedLessons: PlacedLesson[] = modules.flatMap(
-    (mod, moduleIndex) =>
-      (mod.lessons ?? []).map((entry, lessonIndexInModule) => ({
-        _id: entry._id,
-        slug: entry.slug ?? "",
-        title: entry.title,
-        durationSeconds: entry.durationSeconds,
-        freePreview: entry.freePreview,
-        moduleIndex,
-        lessonIndexInModule,
-      })),
+  const orderedLessons: PlacedLesson[] = modules.flatMap((mod, moduleIndex) =>
+    (mod.lessons ?? []).map((entry, lessonIndexInModule) => ({
+      _id: entry._id,
+      slug: entry.slug ?? "",
+      title: entry.title,
+      durationSeconds: entry.durationSeconds,
+      freePreview: entry.freePreview,
+      moduleIndex,
+      lessonIndexInModule,
+    })),
   );
 
   const position = orderedLessons.findIndex(

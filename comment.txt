@@ -10,3 +10,7 @@ npx skills add clerk/skills
 
 - Seed Sanity using the provided seed.njson and videos.json files instead of generating new content. Use the Sanity CLI import, verify the document counts afterward, and do not modify the files.
 - Seed sample content in Sanity. Add a handful of instructors and categories, and at least 10 different courses and modules and lessons related to programming, development, AI, and so on, so that the category and cross-course search have real data. Keep the relations consistent so a module  equals the sum of its lessons, and a course equals the sum of its modules.
+
+- Implement a course page as shown in the attached UI wired seeded Sanity content.
+- Make sure that the courses on the homepage are also being fetched from the seeded sanity content
+- Implement the All Courses page, keep is simple.

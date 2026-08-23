@@ -1,4 +1,4 @@
-import {defineQuery} from 'next-sanity'
+import { defineQuery } from "next-sanity";
 
 // Shared projections -------------------------------------------------------
 
@@ -18,16 +18,16 @@ const courseCardProjection = /* groq */ `{
   "moduleCount": count(modules),
   "lessonCount": count(modules[].lessons[]),
   "durationSeconds": math::sum(modules[].lessons[]->durationSeconds),
-}`
+}`;
 
 // Queries ------------------------------------------------------------------
 
 export const ALL_COURSES_QUERY = defineQuery(
   /* groq */ `*[_type == "course"] | order(title asc) ${courseCardProjection}`,
-)
+);
 
-export const COURSE_BY_SLUG_QUERY = defineQuery(
-  /* groq */ `*[_type == "course" && slug.current == $slug][0]{
+export const COURSE_BY_SLUG_QUERY =
+  defineQuery(/* groq */ `*[_type == "course" && slug.current == $slug][0]{
     _id,
     title,
     "slug": slug.current,
@@ -56,11 +56,10 @@ export const COURSE_BY_SLUG_QUERY = defineQuery(
         studentCount,
       },
     },
-  }`,
-)
+  }`);
 
-export const LESSON_BY_SLUG_QUERY = defineQuery(
-  /* groq */ `*[_type == "lesson" && slug.current == $lessonSlug][0]{
+export const LESSON_BY_SLUG_QUERY =
+  defineQuery(/* groq */ `*[_type == "lesson" && slug.current == $lessonSlug][0]{
     _id,
     title,
     "slug": slug.current,
@@ -73,13 +72,12 @@ export const LESSON_BY_SLUG_QUERY = defineQuery(
     keyPoints,
     proTip,
     resources[]{_key, type, title, description, url},
-  }`,
-)
+  }`);
 
 // Lightweight course skeleton used to place a lesson inside its parent
 // course (module/lesson numbers, prev/next navigation).
-export const COURSE_SKELETON_FOR_LESSON_QUERY = defineQuery(
-  /* groq */ `*[_type == "course" && $lessonId in modules[].lessons[]._ref][0]{
+export const COURSE_SKELETON_FOR_LESSON_QUERY =
+  defineQuery(/* groq */ `*[_type == "course" && $lessonId in modules[].lessons[]._ref][0]{
     _id,
     title,
     "slug": slug.current,
@@ -91,11 +89,10 @@ export const COURSE_SKELETON_FOR_LESSON_QUERY = defineQuery(
       title,
       lessons[]->{_id, title, "slug": slug.current, durationSeconds, freePreview},
     },
-  }`,
-)
+  }`);
 
-export const INSTRUCTOR_BY_SLUG_QUERY = defineQuery(
-  /* groq */ `*[_type == "instructor" && slug.current == $slug][0]{
+export const INSTRUCTOR_BY_SLUG_QUERY =
+  defineQuery(/* groq */ `*[_type == "instructor" && slug.current == $slug][0]{
     _id,
     name,
     "slug": slug.current,
@@ -113,15 +110,13 @@ export const INSTRUCTOR_BY_SLUG_QUERY = defineQuery(
       popular,
       studentCount,
     },
-  }`,
-)
+  }`);
 
-export const ALL_CATEGORIES_QUERY = defineQuery(
-  /* groq */ `*[_type == "category"] | order(title asc){
+export const ALL_CATEGORIES_QUERY =
+  defineQuery(/* groq */ `*[_type == "category"] | order(title asc){
     _id,
     title,
     "slug": slug.current,
     description,
     "courseCount": count(*[_type == "course" && references(^._id)]),
-  }`,
-)
+  }`);

@@ -1,57 +1,23 @@
 import { ArrowRight, Bell, Star } from "lucide-react";
-import type { ReactNode } from "react";
+import Link from "next/link";
 import { AuthControls } from "@/components/auth-controls";
 import { HeroSearch } from "@/components/home/hero-search";
 import { SiteHeader } from "@/components/site-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { getCoverTile } from "@/components/course/course-helpers";
 import { CourseCard } from "@/components/ui/cards/course-card";
+import { formatDuration, getAllCourses } from "@/lib/sanity/data";
 
 export const metadata = {
   description:
     "Vertex understands what you want to learn and finds the exact lessons across all your courses.",
 };
 
-interface HomeCourse {
-  icon: ReactNode;
-  title: string;
-  description: string;
-  level: string;
-  duration: string;
-  modules: number;
-  tileClassName?: string;
-}
-
-const courses: HomeCourse[] = [
-  {
-    icon: <NextMark />,
-    title: "Next.js for Production",
-    description: "Build scalable, high-performance web applications with Next.js.",
-    level: "Intermediate",
-    duration: "18h 24m",
-    modules: 12,
-  },
-  {
-    icon: <DockerMark />,
-    title: "Docker Essentials",
-    description: "Containerize applications and streamline your development workflow.",
-    level: "Beginner",
-    duration: "10h 12m",
-    modules: 8,
-    tileClassName: "bg-transparent text-[#1D63ED] [&>svg]:size-7",
-  },
-  {
-    icon: <span className="text-lg font-extrabold tracking-tight">TS</span>,
-    title: "TypeScript Deep Dive",
-    description: "Go beyond the basics and write safer, more expressive code.",
-    level: "Intermediate",
-    duration: "14h 36m",
-    modules: 10,
-    tileClassName: "bg-[#3178C6]",
-  },
-];
-
-export default function Home() {
+export default async function Home() {
+  const allCourses = await getAllCourses();
+  // Show first 3 courses; fallback to empty array if nothing seeded
+  const courses = allCourses.slice(0, 3);
   return (
     <div className="flex min-h-dvh flex-col bg-canvas-stripes">
       <SiteHeader
@@ -79,8 +45,8 @@ export default function Home() {
             Search your learning in&nbsp;plain English.
           </h1>
           <p className="mx-auto mt-6 max-w-md text-body-lg leading-relaxed text-neutral-500">
-            Vertex understands what you want to learn and finds the exact lessons
-            across all your courses.
+            Vertex understands what you want to learn and finds the exact
+            lessons across all your courses.
           </p>
           <div className="mt-9 flex justify-center">
             <Button href="/courses">
@@ -99,36 +65,59 @@ export default function Home() {
             <h2 className="font-display text-display-2 font-bold text-neutral-900">
               All Courses
             </h2>
-            <a
+            <Link
               href="/courses"
               className="inline-flex items-center gap-1.5 pb-1 text-body-sm font-medium text-primary-500 transition-colors hover:text-primary-600"
             >
               View all courses
               <ArrowRight strokeWidth={2} className="size-4" />
-            </a>
+            </Link>
           </div>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {courses.map((course) => (
-              <CourseCard
-                key={course.title}
-                stacked
-                icon={course.icon}
-                title={course.title}
-                description={course.description}
-                level={course.level}
-                duration={course.duration}
-                modules={course.modules}
-                tileClassName={course.tileClassName}
-                titleClassName="font-display text-xl font-bold tracking-tight"
-              />
-            ))}
+          <div className="mt-8 grid gap-6 md:grid-cols-3 items-stretch">
+            {courses.length > 0 ? (
+              courses.map((course) => {
+                const title = course.title ?? "Untitled";
+                const level = course.level
+                  ? course.level.charAt(0).toUpperCase() + course.level.slice(1)
+                  : "—";
+                const tile = getCoverTile(course as never);
+                return (
+                  <Link
+                    key={course._id}
+                    href={course.slug ? `/courses/${course.slug}` : "#"}
+                    className="flex h-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400"
+                  >
+                    <CourseCard
+                      stacked
+                      icon={tile.icon}
+                      title={title}
+                      description={course.summary ?? ""}
+                      level={level}
+                      duration={formatDuration(course.durationSeconds ?? 0)}
+                      modules={course.moduleCount ?? 0}
+                      tileClassName={tile.tileClassName}
+                      titleClassName="font-display text-xl font-bold tracking-tight"
+                      className="w-full"
+                    />
+                  </Link>
+                );
+              })
+            ) : (
+              <p className="col-span-full py-8 text-center text-body-sm text-neutral-500">
+                No courses yet. Seed Sanity to see them here.
+              </p>
+            )}
           </div>
         </section>
 
         {/* Footer band */}
         <section className="border-t border-neutral-100 bg-white px-4 pt-10 sm:px-6">
           <p className="flex items-center justify-center gap-3 text-body text-neutral-700">
-            <Star strokeWidth={2} aria-hidden className="size-5 text-primary-500" />
+            <Star
+              strokeWidth={2}
+              aria-hidden
+              className="size-5 text-primary-500"
+            />
             New courses and lessons added every week.
           </p>
         </section>
@@ -136,36 +125,6 @@ export default function Home() {
 
       <EqualizerArt />
     </div>
-  );
-}
-
-function NextMark() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path
-        d="M8 17.5v-11m0 0 8 11m0-11v11"
-        stroke="currentColor"
-        strokeWidth="2.4"
-      />
-    </svg>
-  );
-}
-
-function DockerMark() {
-  return (
-    <svg viewBox="0 0 40 28" fill="currentColor" aria-hidden>
-      {/* container boxes on the whale's back */}
-      <rect x="17" y="3" width="4" height="4" rx="0.5" />
-      <rect x="22" y="3" width="4" height="4" rx="0.5" />
-      <rect x="12" y="8" width="4" height="4" rx="0.5" />
-      <rect x="17" y="8" width="4" height="4" rx="0.5" />
-      <rect x="22" y="8" width="4" height="4" rx="0.5" />
-      <rect x="27" y="8" width="4" height="4" rx="0.5" />
-      {/* hull + tail fluke */}
-      <path d="M5 13.5h28.6l3.9-3v5a3.5 3.5 0 0 1-3.5 3.5H33c-1.6 4.4-7.7 7-15 7-6.9 0-12.4-2.4-13.7-6.2C3.7 17.7 4.2 15 5 13.5Z" />
-      {/* ground line */}
-      <rect x="2" y="25" width="36" height="1.6" rx="0.8" opacity="0.85" />
-    </svg>
   );
 }
 

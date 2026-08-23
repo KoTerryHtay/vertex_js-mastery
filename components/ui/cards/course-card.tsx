@@ -18,6 +18,7 @@ export function CourseCard({
   stacked = false,
   tileClassName,
   titleClassName,
+  className,
 }: {
   icon: ReactNode;
   title: string;
@@ -31,26 +32,43 @@ export function CourseCard({
   tileClassName?: string;
   /** Added to the title, e.g. the serif display style used on home. */
   titleClassName?: string;
+  className?: string;
 }) {
   const meta: MetaItem[] = [
     { icon: <BarChart3 strokeWidth={2} />, label: level },
     { icon: <Clock strokeWidth={2} />, label: duration },
     { icon: <BookOpen strokeWidth={2} />, label: `${modules} modules` },
   ];
+  const hasCustomBg = tileClassName?.includes("bg-");
   return (
-    <Card className="flex flex-col gap-3 p-6">
-      <div className={cn("flex gap-4", stacked ? "flex-col items-start" : "items-center")}>
+    <Card className={cn("flex h-full flex-col gap-3 p-6", className)}>
+      <div
+        className={cn(
+          "flex gap-4",
+          stacked ? "flex-col items-start" : "items-center",
+        )}
+      >
         <div
           className={cn(
-            "flex size-12 shrink-0 items-center justify-center rounded-sm bg-neutral-900 text-white [&>svg]:size-6",
+            "flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-sm text-white [&>svg]:size-6",
+            hasCustomBg ? "" : "bg-neutral-900",
             tileClassName,
           )}
         >
           {icon}
         </div>
-        <h3 className={cn("text-heading-3 font-semibold text-neutral-900", titleClassName)}>{title}</h3>
+        <h3
+          className={cn(
+            "text-heading-3 font-semibold text-neutral-900",
+            titleClassName,
+          )}
+        >
+          {title}
+        </h3>
       </div>
-      <p className="text-body-sm leading-relaxed text-neutral-500">{description}</p>
+      <p className="text-body-sm leading-relaxed text-neutral-500">
+        {description}
+      </p>
       <ul className="mt-auto flex items-center gap-5 pt-2">
         {meta.map((item) => (
           <li
