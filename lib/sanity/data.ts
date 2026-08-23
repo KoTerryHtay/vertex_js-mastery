@@ -9,8 +9,12 @@ import {
   Globe,
   Layers,
   Package,
+  Puzzle,
+  Rocket,
   Server,
   Shield,
+  Sparkles,
+  Workflow,
   Zap,
 } from "lucide-react";
 
@@ -46,6 +50,10 @@ export const OUTCOME_ICONS = {
   shield: Shield,
   zap: Zap,
   package: Package,
+  puzzle: Puzzle,
+  rocket: Rocket,
+  sparkles: Sparkles,
+  workflow: Workflow,
   "git-branch": GitBranch,
   cpu: Cpu,
   globe: Globe,

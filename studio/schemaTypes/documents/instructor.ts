@@ -22,6 +22,7 @@ export const instructor = defineType({
       name: 'photo',
       type: 'image',
       options: {hotspot: true},
+      fields: [defineField({name: 'alt', type: 'string'})],
     }),
     defineField({
       name: 'expertise',

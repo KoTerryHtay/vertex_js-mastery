@@ -35,6 +35,10 @@ export type LearningOutcome = {
     | "shield"
     | "zap"
     | "package"
+    | "puzzle"
+    | "rocket"
+    | "sparkles"
+    | "workflow"
     | "git-branch"
     | "cpu"
     | "globe";
@@ -81,6 +85,7 @@ export type Lesson = {
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
+    alt?: string;
     _type: "image";
   };
   durationSeconds?: number;
@@ -163,6 +168,7 @@ export type Course = {
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
+    alt?: string;
     _type: "image";
   };
   icon?: {
@@ -214,6 +220,7 @@ export type Instructor = {
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
+    alt?: string;
     _type: "image";
   };
   expertise?: Array<string>;
@@ -354,6 +361,7 @@ export type ALL_COURSES_QUERY_RESULT = Array<{
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
+    alt?: string;
     _type: "image";
   } | null;
   icon: {
@@ -393,6 +401,7 @@ export type COURSE_BY_SLUG_QUERY_RESULT = {
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
+    alt?: string;
     _type: "image";
   } | null;
   icon: {
@@ -418,8 +427,12 @@ export type COURSE_BY_SLUG_QUERY_RESULT = {
       | "globe"
       | "layers"
       | "package"
+      | "puzzle"
+      | "rocket"
       | "server"
       | "shield"
+      | "sparkles"
+      | "workflow"
       | "zap"
       | null;
     title: string | null;
@@ -433,6 +446,7 @@ export type COURSE_BY_SLUG_QUERY_RESULT = {
       media?: unknown;
       hotspot?: SanityImageHotspot;
       crop?: SanityImageCrop;
+      alt?: string;
       _type: "image";
     } | null;
     expertise: Array<string> | null;
@@ -456,6 +470,7 @@ export type COURSE_BY_SLUG_QUERY_RESULT = {
         media?: unknown;
         hotspot?: SanityImageHotspot;
         crop?: SanityImageCrop;
+        alt?: string;
         _type: "image";
       } | null;
       durationSeconds: number | null;
@@ -478,6 +493,7 @@ export type LESSON_BY_SLUG_QUERY_RESULT = {
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
+    alt?: string;
     _type: "image";
   } | null;
   durationSeconds: number | null;
@@ -553,6 +569,7 @@ export type INSTRUCTOR_BY_SLUG_QUERY_RESULT = {
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
+    alt?: string;
     _type: "image";
   } | null;
   expertise: Array<string> | null;
@@ -566,6 +583,7 @@ export type INSTRUCTOR_BY_SLUG_QUERY_RESULT = {
       media?: unknown;
       hotspot?: SanityImageHotspot;
       crop?: SanityImageCrop;
+      alt?: string;
       _type: "image";
     } | null;
     icon: {

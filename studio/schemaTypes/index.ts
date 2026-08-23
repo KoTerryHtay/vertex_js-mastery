@@ -6,7 +6,7 @@ import {instructor} from './documents/instructor'
 import {lesson} from './documents/lesson'
 import {learningOutcome} from './objects/learning-outcome'
 import {lessonResource} from './objects/lesson-resource'
-import {module as courseModule} from './objects/module'
+import {courseModule} from './objects/module'
 
 export const schema: {types: SchemaTypeDefinition[]} = {
   types: [

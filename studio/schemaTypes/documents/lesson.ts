@@ -30,6 +30,7 @@ export const lesson = defineType({
       description: 'Poster frame; falls back to the course cover when unset.',
       type: 'image',
       options: {hotspot: true},
+      fields: [defineField({name: 'alt', type: 'string'})],
     }),
     defineField({
       name: 'durationSeconds',

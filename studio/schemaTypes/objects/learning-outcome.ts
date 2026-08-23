@@ -1,5 +1,5 @@
 import {CheckmarkCircleIcon} from '@sanity/icons'
-import {defineArrayMember, defineField, defineType} from 'sanity'
+import {defineField, defineType} from 'sanity'
 
 // Keys are mapped to lucide icons by the web app; keep in sync with
 // lib/sanity/data.ts OUTCOME_ICONS when adding new ones.
@@ -13,6 +13,10 @@ const ICON_KEYS = [
   {title: 'Shield', value: 'shield'},
   {title: 'Zap', value: 'zap'},
   {title: 'Package', value: 'package'},
+  {title: 'Puzzle', value: 'puzzle'},
+  {title: 'Rocket', value: 'rocket'},
+  {title: 'Sparkles', value: 'sparkles'},
+  {title: 'Workflow', value: 'workflow'},
   {title: 'Git branch', value: 'git-branch'},
   {title: 'CPU', value: 'cpu'},
   {title: 'Globe', value: 'globe'},

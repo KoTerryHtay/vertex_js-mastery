@@ -2,7 +2,7 @@ import {StackIcon} from '@sanity/icons'
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
 // Embedded inside course.modules — never a standalone document.
-export const module = defineType({
+export const courseModule = defineType({
   name: 'module',
   title: 'Module',
   type: 'object',
