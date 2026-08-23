@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { Search } from "lucide-react";
+import posthog from "posthog-js";
 import { Input } from "@/components/ui/input";
 
 export function HeroSearch() {
@@ -25,8 +26,19 @@ export function HeroSearch() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    const query = inputRef.current?.value?.trim() ?? "";
+    if (query) {
+      posthog.capture("search_submitted", {
+        query_length: query.length,
+      });
+    }
+    // Allow the native form submit to proceed
+    void event;
+  }
+
   return (
-    <form action="/search" method="get" role="search" className="w-full">
+    <form action="/search" method="get" role="search" className="w-full" onSubmit={handleSubmit}>
       <Input
         ref={inputRef}
         type="search"

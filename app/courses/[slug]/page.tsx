@@ -1,8 +1,10 @@
-import { ArrowRight, BarChart3, Bell, Bookmark, Clock, FileText, Users } from "lucide-react";
+import { ArrowRight, BarChart3, Bell, Clock, FileText, Users } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AuthControls } from "@/components/auth-controls";
+import { CourseCta } from "@/components/course/course-cta";
+import { CourseViewTracker } from "@/components/course/course-view-tracker";
 import { ModuleAccordion } from "@/components/course/module-accordion";
 import { SiteHeader } from "@/components/site-header";
 import { Badge } from "@/components/ui/badge";
@@ -149,22 +151,18 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
             </ul>
 
             {/* CTAs */}
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Link
-                href={continueHref}
-                className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-md bg-primary-500 px-[18px] text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#ea580c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400"
-              >
-                Continue Learning
-                <ArrowRight strokeWidth={2} className="size-4" />
-              </Link>
-              <button
-                type="button"
-                className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-md border border-neutral-200 bg-white px-4 text-sm font-medium text-neutral-900 shadow-xs transition-colors hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400"
-              >
-                <Bookmark strokeWidth={2} className="size-4" />
-                Bookmark
-              </button>
-            </div>
+            <CourseCta
+              courseSlug={course.slug ?? slug}
+              courseTitle={course.title ?? null}
+              continueHref={continueHref}
+            />
+            <CourseViewTracker
+              courseSlug={course.slug ?? slug}
+              courseTitle={course.title ?? null}
+              level={course.level ?? null}
+              moduleCount={moduleCount}
+              lessonCount={lessonCount}
+            />
           </div>
         </section>
 

@@ -2,6 +2,8 @@ npx skills add sanity-io/agent-toolkit
 npx skills add sanity-io/context --all
 npx skills add clerk/skills
 
+npx -y @posthog/wizard@latest self-driving
+
 - Read the installed Sanity Context skills in this project. Summarize what each skill is responsible for. Do not change any files.
 
 - Explain each generated or modified file for this feature in detail, including the middleware, the sign in and sign up routes, how protected routes work, and how the login button and user button are wired into the UI.

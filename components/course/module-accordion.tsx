@@ -3,6 +3,7 @@
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import posthog from "posthog-js";
 import { cn } from "@/lib/cn";
 
 function formatDuration(totalSeconds: number): string {
@@ -42,11 +43,19 @@ export function ModuleAccordion({
   const needsCollapse = modules.length > COLLAPSE_THRESHOLD;
   const visibleModules = needsCollapse && !showAll ? modules.slice(0, COLLAPSE_THRESHOLD) : modules;
 
-  function toggle(key: string) {
+  function toggle(key: string, moduleTitle: string | null, lessonCount: number) {
     setOpenKeys((prev) => {
       const next = new Set(prev);
-      if (next.has(key)) next.delete(key);
-      else next.add(key);
+      if (next.has(key)) {
+        next.delete(key);
+      } else {
+        next.add(key);
+        posthog.capture("module_expanded", {
+          course_slug: courseSlug,
+          module_title: moduleTitle ?? undefined,
+          lesson_count: lessonCount,
+        });
+      }
       return next;
     });
   }
@@ -66,7 +75,7 @@ export function ModuleAccordion({
               <button
                 type="button"
                 aria-expanded={isOpen}
-                onClick={() => toggle(key)}
+                onClick={() => toggle(key, mod.title, lessons.length)}
                 className="flex w-full cursor-pointer items-center gap-4 px-4 py-4 text-left transition-colors hover:bg-neutral-50 sm:px-5"
               >
                 <span className="grid size-9 shrink-0 place-items-center rounded-full border border-neutral-200 bg-white text-body-sm font-medium text-neutral-700">
@@ -126,6 +135,14 @@ export function ModuleAccordion({
                           <Link
                             href={`/courses/${courseSlug}/${lesson.slug ?? lesson._id}`}
                             className="mt-0.5 block text-body-sm font-medium text-neutral-900 hover:text-primary-500 hover:underline"
+                            onClick={() =>
+                              posthog.capture("lesson_clicked", {
+                                course_slug: courseSlug,
+                                lesson_title: lesson.title ?? undefined,
+                                lesson_slug: lesson.slug ?? undefined,
+                                lesson_position: li + 1,
+                              })
+                            }
                           >
                             {lesson.title ?? "Untitled lesson"}
                           </Link>

@@ -25,14 +25,22 @@ export function SiteHeader({ actions }: { actions?: ReactNode }) {
     <header className="sticky top-0 z-40 border-b border-neutral-100 bg-white/90 backdrop-blur">
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 sm:px-6">
         <div className="flex items-center gap-8">
-          <Link href="/" className="flex items-center gap-2" aria-label="Vertex home">
+          <Link
+            href="/"
+            className="flex items-center gap-2"
+            aria-label="Vertex home"
+          >
             <VertexMark />
-            <span className="text-lg font-bold tracking-tight text-neutral-900">Vertex</span>
+            <span className="text-lg font-bold tracking-tight text-neutral-900">
+              Vertex
+            </span>
           </Link>
           <nav aria-label="Main">
             <ul className="flex items-center gap-1 sm:gap-2">
               {links.map((link) => {
-                const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
+                const active =
+                  pathname === link.href ||
+                  pathname.startsWith(`${link.href}/`);
                 return (
                   <li key={link.href}>
                     <Link
@@ -53,7 +61,9 @@ export function SiteHeader({ actions }: { actions?: ReactNode }) {
             </ul>
           </nav>
         </div>
-        {actions ? <div className="flex items-center gap-3">{actions}</div> : null}
+        {actions ? (
+          <div className="flex items-center gap-3">{actions}</div>
+        ) : null}
       </div>
     </header>
   );
