@@ -8,6 +8,7 @@ description: Use these rules when users ask to 'Get started with Sanity' or need
 ## Overview
 
 Getting started with Sanity follows three phases:
+
 1. **Studio & Schema** — Set up Sanity Studio and define your content model
 2. **Content** — Import existing content or generate placeholder content via MCP
 3. **Frontend** — Integrate with your application (framework-specific)
@@ -35,6 +36,7 @@ Getting started with Sanity follows three phases:
 **Before starting:** Let the user know they can pause and resume anytime by saying "Continue Sanity setup".
 
 **RESUME TRIGGER:** If the user says "Continue Sanity setup", check what's already configured:
+
 - Does `sanity.config.ts` exist (typically in a `studio/` folder)? → Studio is set up
 - Are one or more custom schema types registered in the Studio config (often through a non-empty `schemaTypes` export)? → Schema exists
 - Is there a frontend framework in `package.json`? → May need integration
@@ -127,6 +129,7 @@ Keep its output private.
 **Look for `sanity.config.ts` or `sanity.cli.ts` across the workspace** — in the recommended side-by-side layout the Studio lives in its own folder (`studio/`, `sanity/` when created by `sanity new`, or `studio-*` in some onboarding flows) next to the app folder:
 
 **If NO Studio found:**
+
 - Ask: "Want to create a new Sanity Studio?"
 - If yes, first run `node --version`. Current Sanity Studio and CLI releases
   require Node.js 22.12 or newer.
@@ -148,6 +151,7 @@ Keep its output private.
 - This creates a standalone Studio in `studio/`, alongside your app folder (see `project-structure.md`)
 
 **If Studio exists:**
+
 - Read the config to get `projectId` and `dataset`
 - Proceed to Step 2
 
@@ -158,11 +162,13 @@ Keep its output private.
 `src/sanity/schemaTypes/index.ts`:
 
 **If NO custom types are registered:**
+
 - Ask: "What kind of content are you building? (e.g., Blog, E-commerce, Portfolio)"
 - Create appropriate schema types based on their answer
 - See `schema.md` for patterns
 
 **If custom types are registered:**
+
 - Show them what you found
 - Ask: "Want to add more content types or modify existing ones?"
 
@@ -173,32 +179,34 @@ unless the registered primary type is actually `post`.
 
 **If they want a quick example:**
 Create a basic blog schema:
+
 ```typescript
 // schemaTypes/post.ts
-import { defineArrayMember, defineField, defineType } from 'sanity'
+import { defineArrayMember, defineField, defineType } from "sanity";
 
 export const post = defineType({
-  name: 'post',
-  title: 'Post',
-  type: 'document',
+  name: "post",
+  title: "Post",
+  type: "document",
   fields: [
-    defineField({ name: 'title', type: 'string' }),
-    defineField({ name: 'slug', type: 'slug', options: { source: 'title' } }),
+    defineField({ name: "title", type: "string" }),
+    defineField({ name: "slug", type: "slug", options: { source: "title" } }),
     defineField({
-      name: 'body',
-      type: 'array',
-      of: [defineArrayMember({ type: 'block' })],
+      name: "body",
+      type: "array",
+      of: [defineArrayMember({ type: "block" })],
     }),
   ],
-})
+});
 ```
 
 Register the type in the schema entry point:
+
 ```typescript
 // schemaTypes/index.ts
-import { post } from './post'
+import { post } from "./post";
 
-export const schemaTypes = [post]
+export const schemaTypes = [post];
 ```
 
 Creating the file is not enough. Only types included in the array passed to
@@ -226,6 +234,7 @@ This uploads your schema to the Content Lake so MCP tools can work with it.
 ### Step 1: Check for Existing Content
 
 **Use MCP `query_documents` to check:**
+
 ```
 *[_type == "<primaryDocumentType>"][0...5]
 ```
@@ -234,10 +243,12 @@ Replace `<primaryDocumentType>` with the registered type selected in Phase 1,
 such as `post`, `product`, or `project`.
 
 **If content exists:**
+
 - Show them a summary
 - Ask: "Want to add more content or move to frontend integration?"
 
 **If NO content:**
+
 - Ask: "Do you want to:
   1. Import existing content (from another CMS, markdown, etc.)
   2. Generate sample content with AI
@@ -246,6 +257,7 @@ such as `post`, `product`, or `project`.
 ### Step 2a: Import Existing Content
 
 If migrating from another CMS or files:
+
 - See `migration.md` and the `sanity-migration` skill for guidance
 - Use MCP content tools such as `create_documents` and `patch_documents` after converting content to structured Sanity documents
 
@@ -255,6 +267,7 @@ Ask the agent to draft structured sample content that matches the selected
 primary document type, then create it with the Sanity MCP Server.
 
 For the quick blog example above:
+
 ```
 Tool: create_documents
 Documents: [{
@@ -277,6 +290,7 @@ integration.
 ### MCP Setup (If Not Configured)
 
 **Quick start via Sanity CLI:**
+
 ```bash
 npx sanity@latest mcp configure
 ```
@@ -285,6 +299,7 @@ This command detects Codex, Cursor, Claude Code, VS Code, and other supported
 editors. Prefer it over editing client configuration by hand.
 
 **Codex (manual fallback):** Register the server globally and authenticate in one command:
+
 ```bash
 codex mcp add sanity --url https://mcp.sanity.io
 ```
@@ -292,6 +307,7 @@ codex mcp add sanity --url https://mcp.sanity.io
 **Cursor:** [One-click install →](cursor://anysphere.cursor-deeplink/mcp/install?name=Sanity&config=eyJ1cmwiOiJodHRwczovL21jcC5zYW5pdHkuaW8iLCJ0eXBlIjoiaHR0cCJ9Cg==)
 
 Or add to `.cursor/mcp.json`:
+
 ```json
 {
   "mcpServers": {
@@ -304,11 +320,13 @@ Or add to `.cursor/mcp.json`:
 ```
 
 **Claude Code:**
+
 ```bash
 claude mcp add Sanity -t http https://mcp.sanity.io --scope user
 ```
 
 **VS Code:** Command Palette → `MCP: Open User Configuration` → add:
+
 ```json
 {
   "servers": {
@@ -345,15 +363,16 @@ The working directory is often a parent folder with the Studio and the app side 
 
 **Check the app's `package.json` dependencies:**
 
-| Dependency | Framework | Rule File |
-|------------|-----------|-----------|
-| `next` | Next.js | `nextjs.md` |
-| `@remix-run/react` or `react-router` | React Router / Remix | `remix.md` |
-| `svelte` or `@sveltejs/kit` | SvelteKit | `svelte.md` |
-| `nuxt` | Nuxt | `nuxt.md` |
-| `astro` | Astro | `astro.md` |
+| Dependency                           | Framework            | Rule File   |
+| ------------------------------------ | -------------------- | ----------- |
+| `next`                               | Next.js              | `nextjs.md` |
+| `@remix-run/react` or `react-router` | React Router / Remix | `remix.md`  |
+| `svelte` or `@sveltejs/kit`          | SvelteKit            | `svelte.md` |
+| `nuxt`                               | Nuxt                 | `nuxt.md`   |
+| `astro`                              | Astro                | `astro.md`  |
 
 **If NO framework found:**
+
 - Ask: "Which framework are you using, or would you like to create a new app?"
 - Guide them to create one or specify their choice
 
@@ -364,8 +383,9 @@ If Next.js is detected, follow these essential steps:
 The inline implementation below continues the quick **Blog** example. If the
 primary document type is not `post`, adapt the type filter, projection, sample
 document, route, component names, and renderer to the fields selected in Phase
+
 1. Do not create or query `post` as a fallback for E-commerce or Portfolio
-setups.
+   setups.
 
 **Scaffold a new app (if you don't have one yet):**
 
@@ -377,11 +397,13 @@ cd web
 ```
 
 **Install dependencies:**
+
 ```bash
 npm install next-sanity @sanity/image-url
 ```
 
 `next-sanity` is the official Sanity toolkit for Next.js. It bundles `@sanity/client`, `groq` (with `defineQuery`), and `@portabletext/react`, plus dedicated subpath exports for Next.js-specific features:
+
 - `next-sanity` — `createClient`, `defineQuery`, `PortableText`, `SanityDocument`, `stegaClean`
 - `next-sanity/live` — `defineLive` for live content with Next.js cache integration
 - `next-sanity/draft-mode` — Draft Mode endpoint helpers
@@ -393,6 +415,7 @@ npm install next-sanity @sanity/image-url
 Don't also install `@sanity/client`, `@portabletext/react`, or `groq` directly — import them from `next-sanity`. `@sanity/image-url` is not bundled (yet), so add it separately.
 
 **Create the client (`src/sanity/client.ts`):**
+
 ```typescript
 import { createClient } from "next-sanity";
 
@@ -405,6 +428,7 @@ export const client = createClient({
 ```
 
 **Fetch content in a Server Component:**
+
 ```typescript
 // src/app/page.tsx
 import { client } from "@/sanity/client";
@@ -437,6 +461,7 @@ export default async function PostsPage() {
 first smoke test. Tune to taste; omit `options` to use defaults.
 
 **Render an individual post (`src/app/[slug]/page.tsx`):**
+
 ```typescript
 import { PortableText, defineQuery, type SanityDocument } from "next-sanity";
 import { notFound } from "next/navigation";
@@ -468,6 +493,7 @@ export default async function PostPage({
 ```
 
 **Add environment variables (`.env.local`):**
+
 ```
 NEXT_PUBLIC_SANITY_PROJECT_ID=your-project-id
 NEXT_PUBLIC_SANITY_DATASET=production
@@ -553,13 +579,13 @@ Just ask about any of these!"
 
 ### Framework-Specific Prefixes
 
-| Framework | Client-Side Prefix | Example |
-|-----------|-------------------|---------|
-| Next.js | `NEXT_PUBLIC_` | `NEXT_PUBLIC_SANITY_PROJECT_ID` |
-| React Router / Remix | `VITE_` | `VITE_SANITY_PROJECT_ID` |
-| SvelteKit | `PUBLIC_` | `PUBLIC_SANITY_PROJECT_ID` |
-| Nuxt | `NUXT_PUBLIC_` | `NUXT_PUBLIC_SANITY_PROJECT_ID` |
-| Astro | `PUBLIC_` | `PUBLIC_SANITY_PROJECT_ID` |
+| Framework            | Client-Side Prefix | Example                         |
+| -------------------- | ------------------ | ------------------------------- |
+| Next.js              | `NEXT_PUBLIC_`     | `NEXT_PUBLIC_SANITY_PROJECT_ID` |
+| React Router / Remix | `VITE_`            | `VITE_SANITY_PROJECT_ID`        |
+| SvelteKit            | `PUBLIC_`          | `PUBLIC_SANITY_PROJECT_ID`      |
+| Nuxt                 | `NUXT_PUBLIC_`     | `NUXT_PUBLIC_SANITY_PROJECT_ID` |
+| Astro                | `PUBLIC_`          | `PUBLIC_SANITY_PROJECT_ID`      |
 
 **Secrets** (read tokens, webhook secrets) stay **unprefixed** and are read via `process.env` (or the framework's server-only equivalent) from server-only modules — `*.server.ts`, route handlers, API routes. Never re-export a secret from a module that a route component can import.
 
