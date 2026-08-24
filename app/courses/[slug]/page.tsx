@@ -16,10 +16,14 @@ import { urlFor } from "@/lib/sanity/image";
 type Params = { slug: string };
 
 export async function generateStaticParams(): Promise<Params[]> {
-  const courses = await getAllCourses();
-  return courses
-    .filter((c) => c.slug)
-    .map((c) => ({ slug: c.slug as string }));
+  try {
+    const courses = await getAllCourses();
+    return courses
+      .filter((c) => c.slug)
+      .map((c) => ({ slug: c.slug as string }));
+  } catch {
+    return [];
+  }
 }
 
 export async function generateMetadata({
@@ -27,13 +31,17 @@ export async function generateMetadata({
 }: {
   params: Promise<Params>;
 }): Promise<Metadata> {
-  const { slug } = await params;
-  const course = await getCourseBySlug(slug);
-  if (!course) return { title: "Course not found — Vertex" };
-  return {
-    title: `${course.title ?? "Course"} — Vertex`,
-    description: course.summary ?? undefined,
-  };
+  try {
+    const { slug } = await params;
+    const course = await getCourseBySlug(slug);
+    if (!course) return { title: "Course not found — Vertex" };
+    return {
+      title: `${course.title ?? "Course"} — Vertex`,
+      description: course.summary ?? undefined,
+    };
+  } catch {
+    return { title: "Course — Vertex" };
+  }
 }
 
 export default async function CoursePage({ params }: { params: Promise<Params> }) {

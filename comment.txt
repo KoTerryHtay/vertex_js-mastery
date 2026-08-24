@@ -16,3 +16,7 @@ npx -y @posthog/wizard@latest self-driving
 - Implement a course page as shown in the attached UI wired seeded Sanity content.
 - Make sure that the courses on the homepage are also being fetched from the seeded sanity content
 - Implement the All Courses page, keep is simple.
+
+- Implement the lesson page from the attached UI, wired to the seeded sanity content, with the lesson video playing on the page.
+
+- Explain each generated or modified file for this feature, including what changed, why it changed, how the lesson page reads Sanity content, how the video is rendered, how notes and resources are displayed, and what I should verify before testing. Do not change any files.
