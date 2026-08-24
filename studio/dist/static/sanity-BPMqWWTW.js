@@ -1,0 +1,1 @@
+import{renderStudio as t}from"sanity";import{s as o}from"./sanity.config-B988rtO9.js";import"@sanity/vision";import"sanity/structure";import"react/jsx-runtime";import"react";t(document.getElementById("sanity"),o,{reactStrictMode:!1,basePath:"/"});

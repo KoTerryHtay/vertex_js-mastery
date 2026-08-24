@@ -20,3 +20,5 @@ npx -y @posthog/wizard@latest self-driving
 - Implement the lesson page from the attached UI, wired to the seeded sanity content, with the lesson video playing on the page.
 
 - Explain each generated or modified file for this feature, including what changed, why it changed, how the lesson page reads Sanity content, how the video is rendered, how notes and resources are displayed, and what I should verify before testing. Do not change any files.
+
+- Implement the intelligent search. Connect the Sanity Context MCP, the server side search API, and the results page (video and lesson results) over courses and lessons.

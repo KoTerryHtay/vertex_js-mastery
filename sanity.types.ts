@@ -17,15 +17,15 @@ export declare const internalGroqTypeReferenceTo: unique symbol;
 // Source: schema.json
 export type LessonResource = {
   _type: "lessonResource";
-  type?: "article" | "code" | "download" | "link";
-  title?: string;
+  type: "article" | "code" | "download" | "link";
+  title: string;
   description?: string;
-  url?: string;
+  url: string;
 };
 
 export type LearningOutcome = {
   _type: "learningOutcome";
-  iconKey?:
+  iconKey:
     | "layers"
     | "database"
     | "gauge"
@@ -42,8 +42,8 @@ export type LearningOutcome = {
     | "git-branch"
     | "cpu"
     | "globe";
-  title?: string;
-  description?: string;
+  title: string;
+  description: string;
 };
 
 export type LessonReference = {
@@ -55,13 +55,34 @@ export type LessonReference = {
 
 export type Module = {
   _type: "module";
-  title?: string;
+  title: string;
   summary?: string;
   lessons?: Array<
     {
       _key: string;
     } & LessonReference
   >;
+};
+
+export type Video = {
+  _id: string;
+  _type: "video";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  videoId: string;
+  url: string;
+  title?: string;
+  chapters?: Array<{
+    startSeconds: number;
+    label: string;
+    _key: string;
+  }>;
+  chunks?: Array<{
+    startSeconds: number;
+    text: string;
+    _key: string;
+  }>;
 };
 
 export type SanityImageAssetReference = {
@@ -77,9 +98,9 @@ export type Lesson = {
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  title?: string;
-  slug?: Slug;
-  videoUrl?: string;
+  title: string;
+  slug: Slug;
+  videoUrl: string;
   thumbnail?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -88,7 +109,7 @@ export type Lesson = {
     alt?: string;
     _type: "image";
   };
-  durationSeconds?: number;
+  durationSeconds: number;
   freePreview?: boolean;
   studentCount?: number;
   notes?: Array<{
@@ -120,23 +141,23 @@ export type Lesson = {
 
 export type SanityImageCrop = {
   _type: "sanity.imageCrop";
-  top?: number;
-  bottom?: number;
-  left?: number;
-  right?: number;
+  top: number;
+  bottom: number;
+  left: number;
+  right: number;
 };
 
 export type SanityImageHotspot = {
   _type: "sanity.imageHotspot";
-  x?: number;
-  y?: number;
-  height?: number;
-  width?: number;
+  x: number;
+  y: number;
+  height: number;
+  width: number;
 };
 
 export type Slug = {
   _type: "slug";
-  current?: string;
+  current: string;
   source?: string;
 };
 
@@ -160,10 +181,10 @@ export type Course = {
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  title?: string;
-  slug?: Slug;
-  summary?: string;
-  coverImage?: {
+  title: string;
+  slug: Slug;
+  summary: string;
+  coverImage: {
     asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
@@ -178,7 +199,7 @@ export type Course = {
     crop?: SanityImageCrop;
     _type: "image";
   };
-  level?: "beginner" | "intermediate" | "advanced";
+  level: "beginner" | "intermediate" | "advanced";
   price?: number;
   popular?: boolean;
   studentCount?: number;
@@ -187,8 +208,8 @@ export type Course = {
       _key: string;
     } & LearningOutcome
   >;
-  instructor?: InstructorReference;
-  category?: CategoryReference;
+  instructor: InstructorReference;
+  category: CategoryReference;
   modules?: Array<
     {
       _key: string;
@@ -202,8 +223,8 @@ export type Category = {
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  title?: string;
-  slug?: Slug;
+  title: string;
+  slug: Slug;
   description?: string;
 };
 
@@ -213,8 +234,8 @@ export type Instructor = {
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  name?: string;
-  slug?: Slug;
+  name: string;
+  slug: Slug;
   photo?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -248,9 +269,9 @@ export type SanityImagePalette = {
 
 export type SanityImageDimensions = {
   _type: "sanity.imageDimensions";
-  height?: number;
-  width?: number;
-  aspectRatio?: number;
+  height: number;
+  width: number;
+  aspectRatio: number;
 };
 
 export type SanityImageMetadata = {
@@ -276,14 +297,14 @@ export type SanityFileAsset = {
   title?: string;
   description?: string;
   altText?: string;
-  sha1hash?: string;
-  extension?: string;
-  mimeType?: string;
-  size?: number;
-  assetId?: string;
+  sha1hash: string;
+  extension: string;
+  mimeType: string;
+  size: number;
+  assetId: string;
   uploadId?: string;
-  path?: string;
-  url?: string;
+  path: string;
+  url: string;
   source?: SanityAssetSourceData;
 };
 
@@ -305,14 +326,14 @@ export type SanityImageAsset = {
   title?: string;
   description?: string;
   altText?: string;
-  sha1hash?: string;
-  extension?: string;
-  mimeType?: string;
-  size?: number;
-  assetId?: string;
+  sha1hash: string;
+  extension: string;
+  mimeType: string;
+  size: number;
+  assetId: string;
   uploadId?: string;
-  path?: string;
-  url?: string;
+  path: string;
+  url: string;
   metadata?: SanityImageMetadata;
   source?: SanityAssetSourceData;
 };
@@ -329,6 +350,7 @@ export type AllSanitySchemaTypes =
   | LearningOutcome
   | LessonReference
   | Module
+  | Video
   | SanityImageAssetReference
   | Lesson
   | SanityImageCrop
@@ -353,9 +375,9 @@ export type AllSanitySchemaTypes =
 // Query: *[_type == "course"] | order(title asc) {  _id,  title,  "slug": slug.current,  summary,  coverImage,  icon,  level,  price,  popular,  studentCount,  instructor->{name, "slug": slug.current},  category->{title, "slug": slug.current},  "moduleCount": count(modules),  "lessonCount": count(modules[].lessons[]),  "durationSeconds": math::sum(modules[].lessons[]->durationSeconds),}
 export type ALL_COURSES_QUERY_RESULT = Array<{
   _id: string;
-  title: string | null;
-  slug: string | null;
-  summary: string | null;
+  title: string;
+  slug: string;
+  summary: string;
   coverImage: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -363,7 +385,7 @@ export type ALL_COURSES_QUERY_RESULT = Array<{
     crop?: SanityImageCrop;
     alt?: string;
     _type: "image";
-  } | null;
+  };
   icon: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -371,18 +393,18 @@ export type ALL_COURSES_QUERY_RESULT = Array<{
     crop?: SanityImageCrop;
     _type: "image";
   } | null;
-  level: "advanced" | "beginner" | "intermediate" | null;
+  level: "advanced" | "beginner" | "intermediate";
   price: number | null;
   popular: boolean | null;
   studentCount: number | null;
   instructor: {
-    name: string | null;
-    slug: string | null;
-  } | null;
+    name: string;
+    slug: string;
+  };
   category: {
-    title: string | null;
-    slug: string | null;
-  } | null;
+    title: string;
+    slug: string;
+  };
   moduleCount: number | null;
   lessonCount: number | null;
   durationSeconds: number | null;
@@ -393,9 +415,9 @@ export type ALL_COURSES_QUERY_RESULT = Array<{
 // Query: *[_type == "course" && slug.current == $slug][0]{    _id,    title,    "slug": slug.current,    summary,    coverImage,    icon,    level,    price,    popular,    studentCount,    learningOutcomes[]{_key, iconKey, title, description},    instructor->{name, "slug": slug.current, photo, expertise, bio},    category->{title, "slug": slug.current},    modules[]{      _key,      title,      summary,      lessons[]->{        _id,        title,        "slug": slug.current,        videoUrl,        thumbnail,        durationSeconds,        freePreview,        studentCount,      },    },  }
 export type COURSE_BY_SLUG_QUERY_RESULT = {
   _id: string;
-  title: string | null;
-  slug: string | null;
-  summary: string | null;
+  title: string;
+  slug: string;
+  summary: string;
   coverImage: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -403,7 +425,7 @@ export type COURSE_BY_SLUG_QUERY_RESULT = {
     crop?: SanityImageCrop;
     alt?: string;
     _type: "image";
-  } | null;
+  };
   icon: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -411,7 +433,7 @@ export type COURSE_BY_SLUG_QUERY_RESULT = {
     crop?: SanityImageCrop;
     _type: "image";
   } | null;
-  level: "advanced" | "beginner" | "intermediate" | null;
+  level: "advanced" | "beginner" | "intermediate";
   price: number | null;
   popular: boolean | null;
   studentCount: number | null;
@@ -433,14 +455,13 @@ export type COURSE_BY_SLUG_QUERY_RESULT = {
       | "shield"
       | "sparkles"
       | "workflow"
-      | "zap"
-      | null;
-    title: string | null;
-    description: string | null;
+      | "zap";
+    title: string;
+    description: string;
   }> | null;
   instructor: {
-    name: string | null;
-    slug: string | null;
+    name: string;
+    slug: string;
     photo: {
       asset?: SanityImageAssetReference;
       media?: unknown;
@@ -451,20 +472,20 @@ export type COURSE_BY_SLUG_QUERY_RESULT = {
     } | null;
     expertise: Array<string> | null;
     bio: string | null;
-  } | null;
+  };
   category: {
-    title: string | null;
-    slug: string | null;
-  } | null;
+    title: string;
+    slug: string;
+  };
   modules: Array<{
     _key: string;
-    title: string | null;
+    title: string;
     summary: string | null;
     lessons: Array<{
       _id: string;
-      title: string | null;
-      slug: string | null;
-      videoUrl: string | null;
+      title: string;
+      slug: string;
+      videoUrl: string;
       thumbnail: {
         asset?: SanityImageAssetReference;
         media?: unknown;
@@ -473,7 +494,7 @@ export type COURSE_BY_SLUG_QUERY_RESULT = {
         alt?: string;
         _type: "image";
       } | null;
-      durationSeconds: number | null;
+      durationSeconds: number;
       freePreview: boolean | null;
       studentCount: number | null;
     }> | null;
@@ -485,9 +506,9 @@ export type COURSE_BY_SLUG_QUERY_RESULT = {
 // Query: *[_type == "lesson" && slug.current == $lessonSlug][0]{    _id,    title,    "slug": slug.current,    videoUrl,    thumbnail,    durationSeconds,    freePreview,    studentCount,    notes,    keyPoints,    proTip,    resources[]{_key, type, title, description, url},  }
 export type LESSON_BY_SLUG_QUERY_RESULT = {
   _id: string;
-  title: string | null;
-  slug: string | null;
-  videoUrl: string | null;
+  title: string;
+  slug: string;
+  videoUrl: string;
   thumbnail: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -496,7 +517,7 @@ export type LESSON_BY_SLUG_QUERY_RESULT = {
     alt?: string;
     _type: "image";
   } | null;
-  durationSeconds: number | null;
+  durationSeconds: number;
   freePreview: boolean | null;
   studentCount: number | null;
   notes: Array<{
@@ -521,10 +542,10 @@ export type LESSON_BY_SLUG_QUERY_RESULT = {
   proTip: string | null;
   resources: Array<{
     _key: string;
-    type: "article" | "code" | "download" | "link" | null;
-    title: string | null;
+    type: "article" | "code" | "download" | "link";
+    title: string;
     description: string | null;
-    url: string | null;
+    url: string;
   }> | null;
 } | null;
 
@@ -533,9 +554,9 @@ export type LESSON_BY_SLUG_QUERY_RESULT = {
 // Query: *[_type == "course" && $lessonId in modules[].lessons[]._ref][0]{    _id,    title,    "slug": slug.current,    level,    icon,    studentCount,    modules[]{      _key,      title,      lessons[]->{_id, title, "slug": slug.current, durationSeconds, freePreview},    },  }
 export type COURSE_SKELETON_FOR_LESSON_QUERY_RESULT = {
   _id: string;
-  title: string | null;
-  slug: string | null;
-  level: "advanced" | "beginner" | "intermediate" | null;
+  title: string;
+  slug: string;
+  level: "advanced" | "beginner" | "intermediate";
   icon: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -546,12 +567,12 @@ export type COURSE_SKELETON_FOR_LESSON_QUERY_RESULT = {
   studentCount: number | null;
   modules: Array<{
     _key: string;
-    title: string | null;
+    title: string;
     lessons: Array<{
       _id: string;
-      title: string | null;
-      slug: string | null;
-      durationSeconds: number | null;
+      title: string;
+      slug: string;
+      durationSeconds: number;
       freePreview: boolean | null;
     }> | null;
   }> | null;
@@ -562,8 +583,8 @@ export type COURSE_SKELETON_FOR_LESSON_QUERY_RESULT = {
 // Query: *[_type == "instructor" && slug.current == $slug][0]{    _id,    name,    "slug": slug.current,    photo,    expertise,    bio,    "courses": *[_type == "course" && references(^._id)] | order(title asc){      title,      "slug": slug.current,      summary,      coverImage,      icon,      level,      price,      popular,      studentCount,    },  }
 export type INSTRUCTOR_BY_SLUG_QUERY_RESULT = {
   _id: string;
-  name: string | null;
-  slug: string | null;
+  name: string;
+  slug: string;
   photo: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -575,9 +596,9 @@ export type INSTRUCTOR_BY_SLUG_QUERY_RESULT = {
   expertise: Array<string> | null;
   bio: string | null;
   courses: Array<{
-    title: string | null;
-    slug: string | null;
-    summary: string | null;
+    title: string;
+    slug: string;
+    summary: string;
     coverImage: {
       asset?: SanityImageAssetReference;
       media?: unknown;
@@ -585,7 +606,7 @@ export type INSTRUCTOR_BY_SLUG_QUERY_RESULT = {
       crop?: SanityImageCrop;
       alt?: string;
       _type: "image";
-    } | null;
+    };
     icon: {
       asset?: SanityImageAssetReference;
       media?: unknown;
@@ -593,7 +614,7 @@ export type INSTRUCTOR_BY_SLUG_QUERY_RESULT = {
       crop?: SanityImageCrop;
       _type: "image";
     } | null;
-    level: "advanced" | "beginner" | "intermediate" | null;
+    level: "advanced" | "beginner" | "intermediate";
     price: number | null;
     popular: boolean | null;
     studentCount: number | null;
@@ -605,8 +626,8 @@ export type INSTRUCTOR_BY_SLUG_QUERY_RESULT = {
 // Query: *[_type == "category"] | order(title asc){    _id,    title,    "slug": slug.current,    description,    "courseCount": count(*[_type == "course" && references(^._id)]),  }
 export type ALL_CATEGORIES_QUERY_RESULT = Array<{
   _id: string;
-  title: string | null;
-  slug: string | null;
+  title: string;
+  slug: string;
   description: string | null;
   courseCount: number;
 }>;
