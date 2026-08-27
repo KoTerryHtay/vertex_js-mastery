@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "ingest:videos": "node ./studio/scripts/ingest-videos.mjs",
+    "ingest:videos:dry": "node ./studio/scripts/ingest-videos.mjs --dry-run"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^3.0.35",

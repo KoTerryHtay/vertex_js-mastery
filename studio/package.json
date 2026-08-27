@@ -6,7 +6,8 @@
     "dev": "sanity dev",
     "build": "sanity build",
     "deploy": "sanity deploy",
-    "typegen": "sanity schemas extract && sanity typegen generate"
+    "typegen": "sanity schemas extract && sanity typegen generate",
+    "ingest:videos": "node ./scripts/ingest-videos.mjs"
   },
   "dependencies": {
     "@sanity/icons": "^3.8.0",
