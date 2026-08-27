@@ -13,6 +13,7 @@ export function LessonSearchCard({
   lessonLabel,
   keyPoints,
   href,
+  onOpen,
 }: {
   title: string;
   description: string;
@@ -22,6 +23,7 @@ export function LessonSearchCard({
   lessonLabel: string;
   keyPoints: string[];
   href: string;
+  onOpen?: () => void;
 }) {
   return (
     <article className="flex flex-col gap-4 rounded-lg border border-neutral-100 bg-white p-4 shadow-xs sm:flex-row sm:items-stretch">
@@ -58,7 +60,7 @@ export function LessonSearchCard({
         </div>
 
         <h3 className="text-heading-3 font-semibold leading-snug text-neutral-900">
-          <Link href={href} className="hover:text-primary-500 hover:underline">
+          <Link href={href} onClick={onOpen} className="hover:text-primary-500 hover:underline">
             {title}
           </Link>
         </h3>
@@ -72,6 +74,7 @@ export function LessonSearchCard({
           </span>
           <Link
             href={href}
+            onClick={onOpen}
             className="inline-flex items-center gap-1 text-body-sm font-medium text-primary-500 transition-colors hover:text-[#ea580c]"
           >
             View lesson

@@ -14,6 +14,7 @@ export function VideoSearchCard({
   thumbnailUrl,
   startSeconds,
   watchHref,
+  onOpen,
 }: {
   title: string;
   description: string;
@@ -24,6 +25,7 @@ export function VideoSearchCard({
   thumbnailUrl: string | null;
   startSeconds: number;
   watchHref: string;
+  onOpen?: () => void;
 }) {
   const ts = formatClock(startSeconds);
   return (
@@ -31,6 +33,7 @@ export function VideoSearchCard({
       {/* Thumbnail */}
       <Link
         href={watchHref}
+        onClick={onOpen}
         className="relative block h-[152px] w-full shrink-0 overflow-hidden rounded-md bg-neutral-900 sm:w-[272px]"
       >
         {thumbnailUrl ? (
@@ -69,7 +72,7 @@ export function VideoSearchCard({
         </div>
 
         <h3 className="text-heading-3 font-semibold leading-snug text-neutral-900">
-          <Link href={watchHref} className="hover:text-primary-500 hover:underline">
+          <Link href={watchHref} onClick={onOpen} className="hover:text-primary-500 hover:underline">
             {title}
           </Link>
         </h3>
@@ -85,6 +88,7 @@ export function VideoSearchCard({
           </span>
           <Link
             href={watchHref}
+            onClick={onOpen}
             className="inline-flex items-center gap-1 text-body-sm font-medium text-primary-500 transition-colors hover:text-[#ea580c]"
           >
             <Clock strokeWidth={1.8} className="size-3.5 rounded-full border border-primary-200 p-[1px]" />

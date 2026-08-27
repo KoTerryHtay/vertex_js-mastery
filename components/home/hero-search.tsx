@@ -29,6 +29,15 @@ export function HeroSearch() {
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     const query = inputRef.current?.value?.trim() ?? "";
     if (query) {
+      const isEmailLike = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(query);
+      posthog.capture("search_performed", {
+        query: isEmailLike ? undefined : query.slice(0, 120),
+        query_length: query.length,
+        source: "hero",
+        has_email_like: isEmailLike || undefined,
+        $current_url: window.location.pathname + window.location.search,
+      });
+      // keep legacy name for any existing dashboard
       posthog.capture("search_submitted", {
         query_length: query.length,
       });

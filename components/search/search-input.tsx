@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Search } from "lucide-react";
+import posthog from "posthog-js";
 import { Input } from "@/components/ui/input";
 
 export function SearchInput({ initialQ }: { initialQ: string }) {
@@ -31,6 +32,16 @@ export function SearchInput({ initialQ }: { initialQ: string }) {
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     const q = value.trim();
+    if (q) {
+      const isEmailLike = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q);
+      posthog.capture("search_performed", {
+        query: isEmailLike ? undefined : q.slice(0, 120),
+        query_length: q.length,
+        source: "search_input",
+        has_email_like: isEmailLike || undefined,
+        $current_url: window.location.pathname + window.location.search,
+      });
+    }
     router.push(q ? `/search?q=${encodeURIComponent(q)}` : "/search");
   }
 

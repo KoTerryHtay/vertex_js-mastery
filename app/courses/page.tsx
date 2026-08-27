@@ -1,6 +1,7 @@
 import { Bell } from "lucide-react";
 import Link from "next/link";
 import { AuthControls } from "@/components/auth-controls";
+import { CatalogViewTracker } from "@/components/course/catalog-view-tracker";
 import { getCoverTile } from "@/components/course/course-helpers";
 import { SiteHeader } from "@/components/site-header";
 import { CourseCard } from "@/components/ui/cards/course-card";
@@ -16,6 +17,7 @@ export default async function CoursesPage() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-canvas-stripes">
+      <CatalogViewTracker courseCount={courses.length} />
       <SiteHeader
         actions={
           <>

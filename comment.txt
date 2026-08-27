@@ -24,3 +24,20 @@ npx -y @posthog/wizard@latest self-driving
 - Implement the intelligent search. Connect the Sanity Context MCP, the server side search API, and the results page (video and lesson results) over courses and lessons.
 
 - Implement the offline video ingestion pipeline that builds the video documents with timestamped transcript chunks and chapter markers.
+
+- Add PostHog tracking for the features built since the basic setup:
+  - the the search performed with query
+  - Search results opened with result type
+  - video play video
+  - watch depth
+  - resume used
+  - lessons completed.
+  - and anything  else that you believe is important to track within our application
+
+  Follow PostHog's Next.js best practices for event naming and properties. Capture server-side where the action is server-side, and don't track any personally identifiable content beyond the clerk user ID that PostHog already has.
+
+*in posthog ai*
+- Build a funnel from search performed to video play to lesson completed. Where do the users drop off?
+
+*in posthog ai*
+- Use all the data that you have right now to make sense of your application and give us the most useful insights that you can.Right now,I'm demoing to a live technical audience, and i need you to extract from this application the most relevant funnels and everything that you can do regrading this application.

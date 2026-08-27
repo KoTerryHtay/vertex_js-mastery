@@ -1,6 +1,8 @@
 import "server-only";
 
+import { auth } from "@clerk/nextjs/server";
 import { NextRequest, NextResponse } from "next/server";
+import { captureServerEvent, resolveDistinctId } from "@/lib/posthog-server";
 import { performSearch } from "@/lib/sanity/search";
 import { getInitialContext } from "@/lib/mcp/context";
 import { SEARCH_SYSTEM_PROMPT } from "@/lib/mcp/system-prompt";
@@ -118,6 +120,27 @@ export async function GET(request: NextRequest) {
   try {
     const result = await performSearch(q);
 
+    // Server-side analytics: search_performed — authoritative, once per query
+    try {
+      const { userId } = await auth();
+      const distinctId = resolveDistinctId(request, userId);
+      await captureServerEvent({
+        distinctId,
+        event: "search_performed",
+        properties: {
+          query: q.slice(0, 120),
+          query_length: q.length,
+          result_count: result.total,
+          course_count: result.courseCount,
+          source: "api",
+          has_results: result.total > 0,
+          $current_url: request.nextUrl.pathname + request.nextUrl.search,
+        },
+      });
+    } catch {
+      // analytics must never break search
+    }
+
     return NextResponse.json(result, {
       headers: {
         "Cache-Control": "no-store",
@@ -125,6 +148,28 @@ export async function GET(request: NextRequest) {
     });
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
+
+    // Also capture failed search (result_count 0) for funnel completeness
+    try {
+      const { userId } = await auth();
+      const distinctId = resolveDistinctId(request, userId);
+      await captureServerEvent({
+        distinctId,
+        event: "search_performed",
+        properties: {
+          query: q.slice(0, 120),
+          query_length: q.length,
+          result_count: 0,
+          course_count: 0,
+          source: "api",
+          has_results: false,
+          error: msg.slice(0, 200),
+          $current_url: request.nextUrl.pathname + request.nextUrl.search,
+        },
+      });
+    } catch {
+      // ignore
+    }
 
     return NextResponse.json(
       { query: q, total: 0, courseCount: 0, results: [], error: msg },

@@ -3,13 +3,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AuthControls } from "@/components/auth-controls";
+import { LessonCompleteButton } from "@/components/lesson/lesson-complete-button";
 import { LessonSidebar } from "@/components/lesson/lesson-sidebar";
 import { LessonTabs } from "@/components/lesson/lesson-tabs";
+import { LessonViewTracker } from "@/components/lesson/lesson-view-tracker";
+import { VideoProgressTracker } from "@/components/lesson/video-progress-tracker";
 import { LessonVideoPlayer } from "@/components/lesson/video-player";
 import { SiteHeader } from "@/components/site-header";
 import { Badge } from "@/components/ui/badge";
 import { formatDuration, formatStudentCount, getLessonBySlug } from "@/lib/sanity/data";
 import { urlFor } from "@/lib/sanity/image";
+import { parseVideoUrl } from "@/lib/video";
 
 type Params = { slug: string; lessonSlug: string };
 
@@ -111,9 +115,27 @@ export default async function LessonPage({
   const next = placement?.nextLesson ?? null;
 
   const courseTitle = course?.title ?? slug;
+  const provider = parseVideoUrl(lesson.videoUrl).provider;
 
   return (
     <div className="flex min-h-dvh flex-col bg-canvas-stripes">
+      <LessonViewTracker
+        courseSlug={course?.slug ?? slug}
+        lessonSlug={lesson.slug ?? lessonSlug}
+        lessonTitle={lesson.title ?? null}
+        moduleNumber={placement?.moduleNumber ?? null}
+        lessonLabel={lessonLabel || null}
+        durationSeconds={lesson.durationSeconds ?? null}
+        provider={provider}
+      />
+      <VideoProgressTracker
+        courseSlug={course?.slug ?? slug}
+        lessonSlug={lesson.slug ?? lessonSlug}
+        lessonTitle={lesson.title ?? null}
+        provider={provider}
+        durationSeconds={lesson.durationSeconds ?? null}
+        startSeconds={startSeconds}
+      />
       <SiteHeader
         actions={
           <>
@@ -247,6 +269,17 @@ export default async function LessonPage({
           {/* Video */}
           <div className="mt-6">
             <LessonVideoPlayer videoUrl={lesson.videoUrl} posterUrl={posterUrl} startSeconds={startSeconds} title={lesson.title} />
+          </div>
+
+          {/* Completion */}
+          <div className="mt-6 flex items-center gap-3">
+            <LessonCompleteButton
+              courseSlug={course?.slug ?? slug}
+              lessonSlug={lesson.slug ?? lessonSlug}
+              moduleNumber={placement?.moduleNumber ?? null}
+              durationSeconds={lesson.durationSeconds ?? null}
+            />
+            <span className="text-caption text-neutral-500">Mark completed to track your progress</span>
           </div>
 
           {/* Tabs */}

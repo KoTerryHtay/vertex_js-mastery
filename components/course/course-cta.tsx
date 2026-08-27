@@ -21,6 +21,11 @@ export function CourseCta({ courseSlug, courseTitle, continueHref }: CourseCtaPr
       course_slug: courseSlug,
       course_title: courseTitle ?? undefined,
     });
+    posthog.capture("resume_used", {
+      course_slug: courseSlug,
+      source: "continue_learning",
+      $current_url: window.location.pathname + window.location.search,
+    });
   }
 
   function handleBookmark() {

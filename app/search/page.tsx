@@ -1,9 +1,12 @@
+import { headers } from "next/headers";
 import { Bell } from "lucide-react";
 import Link from "next/link";
+import { auth } from "@clerk/nextjs/server";
 import { AuthControls } from "@/components/auth-controls";
 import { SearchResults } from "@/components/search/search-results";
 import { SearchInput } from "@/components/search/search-input";
 import { SiteHeader } from "@/components/site-header";
+import { captureServerEvent } from "@/lib/posthog-server";
 import { performSearch } from "@/lib/sanity/search";
 
 export const dynamic = "force-dynamic";
@@ -42,6 +45,37 @@ export default async function SearchPage({
   const sort = getParam(sp.sort) || "relevance";
 
   const data = q ? await performSearch(q) : { query: "", total: 0, courseCount: 0, results: [] as unknown as Awaited<ReturnType<typeof performSearch>>["results"] };
+
+  // Server-side authoritative search_performed (api route does its own; this covers SSR path)
+  if (q) {
+    try {
+      const { userId } = await auth();
+      const h = await headers();
+      const distinctId =
+        userId ??
+        h.get("x-posthog-distinct-id") ??
+        h.get("x-posthog-distinct_id") ??
+        "anonymous";
+      const isEmailLike = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q);
+      await captureServerEvent({
+        distinctId,
+        event: "search_performed",
+        properties: {
+          query: isEmailLike ? undefined : q.slice(0, 120),
+          query_length: q.length,
+          result_count: data.total,
+          course_count: data.courseCount,
+          source: "search_page",
+          has_results: data.total > 0,
+          has_email_like: isEmailLike || undefined,
+          sort,
+          $current_url: `/search?q=${encodeURIComponent(q)}&sort=${encodeURIComponent(sort)}`,
+        },
+      });
+    } catch {
+      // never break search
+    }
+  }
 
   const results = data.results ?? [];
 
@@ -104,7 +138,7 @@ export default async function SearchPage({
               </Link>
             </div>
           ) : (
-            <SearchResults results={results as never} sort={sort} />
+            <SearchResults results={results as never} sort={sort} query={q} />
           )}
         </div>
       </main>
