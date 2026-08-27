@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, FileText, Lightbulb } from "lucide-react";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 type LessonNotesBlock = {
   _key: string;
@@ -16,48 +16,66 @@ function PortableTextLite({ blocks }: { blocks: LessonNotesBlock[] | null | unde
   if (!blocks || blocks.length === 0) {
     return <p className="text-body-sm leading-relaxed text-neutral-500">No notes yet.</p>;
   }
-  return (
-    <div className="space-y-3">
-      {blocks.map((block) => {
-        if (block._type !== "block") return null;
-        const text = (block.children ?? []).map((c) => c.text ?? "").join("");
-        if (!text.trim()) return null;
-        if (block.listItem === "bullet") {
-          return (
-            <li key={block._key} className="ml-5 list-disc text-body-sm leading-relaxed text-neutral-600">
-              {text}
-            </li>
-          );
-        }
-        if (block.listItem === "number") {
-          return (
-            <li key={block._key} className="ml-5 list-decimal text-body-sm leading-relaxed text-neutral-600">
-              {text}
-            </li>
-          );
-        }
-        if (block.style === "h2") {
-          return (
-            <h3 key={block._key} className="font-display text-lg font-semibold text-neutral-900">
-              {text}
-            </h3>
-          );
-        }
-        if (block.style === "h3") {
-          return (
-            <h4 key={block._key} className="text-body-sm font-semibold text-neutral-900">
-              {text}
-            </h4>
-          );
-        }
-        return (
-          <p key={block._key} className="text-body-sm leading-relaxed text-neutral-600">
-            {text}
-          </p>
-        );
-      })}
-    </div>
-  );
+
+  const elements: ReactNode[] = [];
+  let listItems: Array<{ key: string; text: string }> = [];
+  let listType: "bullet" | "number" | null = null;
+
+  const flushList = () => {
+    if (!listType || listItems.length === 0) return;
+    const Tag = listType === "bullet" ? "ul" : "ol";
+    const marker = listType === "bullet" ? "list-disc" : "list-decimal";
+    elements.push(
+      <Tag key={`${listType}-${listItems[0].key}`} className={`ml-5 space-y-1 ${marker}`}>
+        {listItems.map((item) => (
+          <li key={item.key} className="text-body-sm leading-relaxed text-neutral-600">
+            {item.text}
+          </li>
+        ))}
+      </Tag>,
+    );
+    listItems = [];
+    listType = null;
+  };
+
+  for (const block of blocks) {
+    if (block._type !== "block") continue;
+    const text = (block.children ?? []).map((c) => c.text ?? "").join("");
+    if (!text.trim()) continue;
+
+    if (block.listItem === "bullet" || block.listItem === "number") {
+      if (listType && listType !== block.listItem) flushList();
+      listType = block.listItem;
+      listItems.push({ key: block._key, text });
+      continue;
+    }
+
+    flushList();
+
+    if (block.style === "h2") {
+      elements.push(
+        <h3 key={block._key} className="font-display text-lg font-semibold text-neutral-900">
+          {text}
+        </h3>,
+      );
+    } else if (block.style === "h3") {
+      elements.push(
+        <h4 key={block._key} className="text-body-sm font-semibold text-neutral-900">
+          {text}
+        </h4>,
+      );
+    } else {
+      elements.push(
+        <p key={block._key} className="text-body-sm leading-relaxed text-neutral-600">
+          {text}
+        </p>,
+      );
+    }
+  }
+
+  flushList();
+
+  return <div className="space-y-3">{elements}</div>;
 }
 
 export function LessonTabs({
